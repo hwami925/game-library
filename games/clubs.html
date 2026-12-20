@@ -481,7 +481,8 @@ const schools = {
         name: "만마전",
         english: "PANDEMONIUM SOCIETY",
         icon: "../images/bluearchive/clubs/pandemonium.png"
-      }
+      },
+      { name: "온천개발부", english: "HOT SPRING DEVELOPMENT DEPARTMENT", icon: "♨️" }
     ]
   }
 };
@@ -567,6 +568,8 @@ button.addEventListener("click", () => {
     window.location.href = "students.html?school=abydos";
   } else if (schoolId === "gehenna" && club.name === "만마전") {
     window.location.href = "students.html?school=gehenna";
+  } else if (schoolId === "gehenna" && club.name === "온천개발부") {
+    window.location.href = "students.html?school=gehenna&club=hot-spring";
   } else {
     alert("이 동아리의 학생 명부는 아직 준비 중이야!");
   }
