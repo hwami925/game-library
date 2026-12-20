@@ -256,4 +256,20 @@ window.STUDENT_DATABASE = {
       }
     }
   }
+,kasumi: {
+    id: "kasumi", name: "키누가와 카스미", shortName: "카스미",
+    school: "게헨나 학원", club: "온천개발부", grade: "2학년",
+    age: "16살", height: "148cm", birthday: "5월 24일", hobby: "폭파, 온천개발",
+    introduction: ["온천개발부의 부장으로 온천 개발에 광기에 가까운 집착을 보인다.", "온천 수맥을 찾아내는 능력이 있다고 하며 무전기로 메구와 부원들에게 굴착 위치를 지시한다.", "온천 개발을 위해 폭파와 철거를 일삼아 지명수배가 내려져 있으며 다른 자치구에서도 유명하다."],
+    sdImage: "../images/bluearchive/profiles/kasumi.png",
+    variants: { default: {
+      name: "카스미", label: "DEFAULT", image: "../images/bluearchive/variants/kasumi/default.png",
+      memorialImage: "../images/bluearchive/memorial/kasumi/default.png", memorialVideo: "Y636d4zK_Ak",
+      weaponImage: "../images/bluearchive/weapons/kasumi/default.png", weaponName: "레드 렉터", weaponType: "HG",
+      role: "딜러 · STRIKER", attackType: "진동", defenseType: "중장갑",
+      equipment: ["../images/bluearchive/equipment/gloves.png", "../images/bluearchive/equipment/hairpin.png", "../images/bluearchive/equipment/watch.png"],
+      exVideo: "../images/bluearchive/skills/kasumi/default-ex.mp4",
+      skills: { ex: { defense:[17.6,20.3,25.6,28.2,33.5], damage:[227.6,261.9,330.1,363.9,432.5], cost:[4,4,4,4,4]}, basic:[227,238,250,295,307,318,363,375,386,432], enhanced:[14,14.7,15.4,18.2,18.9,19.6,22.4,23.1,23.8,26.6], sub:[633,665,697,824,855,887,1014,1045,1077,1204] }
+    } }
+  }
 };
