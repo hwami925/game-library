@@ -488,6 +488,7 @@ const schools = {
 };
 
 // 나머지 학교는 동아리 데이터를 나중에 추가할 예정
+schools.srt = { name: "SRT 특수학원", english: "SRT", emblem: "srt.png", description: "SRT 특수학원의 소속 동아리와 학생 기록을 열람하는 서류철입니다.", clubs: [{name: "RABBIT 소대", english: "RABBIT SQUAD", icon: "../images/bluearchive/clubs/rabbit.png"}] };
 const additionalSchools = [
   ["general-student-council", "총학생회", "GENERAL STUDENT COUNCIL"],
   ["millennium", "밀레니엄", "MILLENNIUM"],
@@ -496,7 +497,6 @@ const additionalSchools = [
   ["shanhaijing", "산해경", "SHANHAIJING"],
   ["red-winter", "붉은겨울", "RED WINTER"],
   ["valkyrie", "발키리", "VALKYRIE"],
-  ["srt", "SRT", "SRT"],
   ["arius", "아리우스", "ARIUS"],
   ["highlander", "하이랜더", "HIGHLANDER"],
   ["wild-hunt", "와일드헌트", "WILD HUNT"],
@@ -570,6 +570,8 @@ button.addEventListener("click", () => {
     window.location.href = "students.html?school=gehenna";
   } else if (schoolId === "gehenna" && club.name === "온천개발부") {
     window.location.href = "students.html?school=gehenna&club=hot-spring";
+  } else if (schoolId === "srt" && club.name === "RABBIT 소대") {
+    window.location.href = "students.html?school=srt&club=rabbit";
   } else {
     alert("이 동아리의 학생 명부는 아직 준비 중이야!");
   }
