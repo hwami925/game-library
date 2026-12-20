@@ -280,4 +280,20 @@ window.STUDENT_DATABASE = {
       skills: { ex: { single:[331,380,480,530,629], bonus:[21.6,24.8,31.36,34.5,41], area:[86.7,99.7,125,138,164], cost:[3,3,3,3,3]}, basic:{damage:[126,133,139,164,171,177,202,209,215,240], bonus:[10,10.5,11,13.1,13.6,14.1,16.1,16.6,17.1,19.1]}, enhanced:[14,14.7,15.4,18.2,18.9,19.6,22.4,23.1,23.8,26.6], sub:[15.9,16.7,17.5,20.7,21.5,22.3,25.5,26.3,27,30.2] }
     } }
   }
+  ,megu: {
+    id: "megu", name: "시모쿠라 메구", shortName: "메구",
+    school: "게헨나 학원", club: "온천개발부", grade: "3학년",
+    age: "17살", height: "164cm", birthday: "4월 25일", hobby: "철거",
+    introduction: ["온천개발부의 중추이자 개발현장의 작업반장.", "매사의 모든 문제를 '치워버리는' 것으로 해결할 수 있다고 믿는다. 호탕하고 시원한 성격, 발군의 철거 능력으로 온천개발부 모두에게서 두터운 신임을 얻고 있다."],
+    sdImage: "../images/bluearchive/profiles/megu.png",
+    variants: { default: {
+      name: "메구", label: "DEFAULT", image: "../images/bluearchive/variants/megu/default.png",
+      memorialImage: "../images/bluearchive/memorial/megu/default.png", memorialVideo: "A4Ffp7l8MaQ",
+      weaponImage: "../images/bluearchive/weapons/megu/default.png", weaponName: "메그마 파워!", weaponType: "FT",
+      role: "딜러 · STRIKER", attackType: "폭발", defenseType: "특수장갑",
+      equipment: ["../images/bluearchive/equipment/gloves.png", "../images/bluearchive/equipment/bag.png", "../images/bluearchive/equipment/watch.png"],
+      exVideo: "../images/bluearchive/skills/megu/default-ex.mp4",
+      skills: { ex: {damage:[354,407,513,566,619], attack:[16.7,16.7,16.7,16.7,19.2], cost:[5,5,5,5,5]}, basic:[17.9,18.8,19.7,23.3,24.2,25.1,28.7,29.6,30.5,34.1], enhanced:[11.2,11.4,11.7,12.8,13.1,13.4,14.5,14.8,15.1,16.2], sub:[30,31.5,33,39,40.5,42,48,49.5,51,57] }
+    } }
+  }
 };
