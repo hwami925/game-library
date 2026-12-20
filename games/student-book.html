@@ -1611,10 +1611,17 @@ function updateSkillLevel() {
      if (costLabel) costLabel.textContent = `COST ${e.cost[exLevel-1]}` + (v.exVideo ? " · 클릭하면 영상 재생" : " · EX 영상 준비 중");
 } else if (studentId === "kasumi") {
       const e = skills.ex;
+      if (currentVariantKey === "swimsuit") {
+        ex.textContent = `적 1인에게 공격력 ${e.single[exLevel-1]}% 대미지 / 대상이 중장갑인 경우 공격 전 받는 특효 대미지량 ${e.bonus[exLevel-1]}% 가산 (28초간) / 이후 원형 범위 내 적에게 공격력 ${e.area[exLevel-1]}% 대미지`;
+        basic.textContent = `35초마다 적 1인에게 공격력 ${skills.basic.damage[skillLevel-1]}% 대미지 / 대상이 중장갑인 경우 공격 전 받는 특효 대미지량 ${skills.basic.bonus[skillLevel-1]}% 가산 (27초간)`;
+        enhanced.textContent = `공격력 ${skills.enhanced[skillLevel-1]}% 증가`;
+        sub.textContent = `아군의 관통 특효 ${skills.sub[skillLevel-1]}% 가산`;
+      } else {
       ex.textContent = `원형 범위 내 적에게 방어력 ${e.defense[exLevel-1]}% 감소 (25초간), 공격력 ${e.damage[exLevel-1]}% 대미지`;
       basic.textContent = `35초마다 원형 범위 내 적에게 공격력 ${skills.basic[skillLevel-1]}% 대미지`;
       enhanced.textContent = `치명 수치 ${skills.enhanced[skillLevel-1]}% 증가`;
       sub.textContent = `EX 스킬 사용 3회마다 공격력 ${skills.sub[skillLevel-1]}% 추가 대미지`;
+      }
       if (costLabel) costLabel.textContent = `COST ${e.cost[exLevel-1]}` + (v.exVideo ? " · 클릭하면 영상 재생" : " · EX 영상 준비 중");
 } else if (studentId === "chiaki") {
       const e = skills.ex;
@@ -1951,3 +1958,7 @@ document.getElementById("back-to-list").addEventListener("click", (event) => {
 
 </body>
 </html>
+
+
+
+Draggable item chatgpt:conversation:6b2646ba-bf38-83ec-879d-6aadcc7bff8e was dropped.
