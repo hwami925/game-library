@@ -270,6 +270,18 @@ window.STUDENT_DATABASE = {
       equipment: ["../images/bluearchive/equipment/gloves.png", "../images/bluearchive/equipment/hairpin.png", "../images/bluearchive/equipment/watch.png"],
       exVideo: "../images/bluearchive/skills/kasumi/default-ex.mp4",
       skills: { ex: { defense:[17.6,20.3,25.6,28.2,33.5], damage:[227.6,261.9,330.1,363.9,432.5], cost:[4,4,4,4,4]}, basic:[227,238,250,295,307,318,363,375,386,432], enhanced:[14,14.7,15.4,18.2,18.9,19.6,22.4,23.1,23.8,26.6], sub:[633,665,697,824,855,887,1014,1045,1077,1204] }
+    }, swimsuit: {
+      name: "카스미(수영복)", label: "SWIMSUIT", image: "../images/bluearchive/variants/kasumi/swimsuit.png",
+      memorialImage: "../images/bluearchive/memorial/kasumi/swimsuit.png", memorialVideo: "xTCUvl7UM8A",
+      weaponImage: "../images/bluearchive/weapons/kasumi/default.png", weaponName: "레드 렉터", weaponType: "HG",
+      role: "서포터 · SPECIAL", attackType: "관통", defenseType: "특수장갑",
+      equipment: ["../images/bluearchive/equipment/gloves.png", "../images/bluearchive/equipment/bag.png", "../images/bluearchive/equipment/watch.png"],
+      exVideo: "../images/bluearchive/skills/kasumi/swimsuit-ex.mp4",
+      skills: { ex: { single:[331,380,480,530,629], bonus:[21.6,24.8,31.36,34.5,41], area:[86.7,99.7,125,138,164], cost:[3,3,3,3,3]}, basic:{damage:[126,133,139,164,171,177,202,209,215,240], bonus:[10,10.5,11,13.1,13.6,14.1,16.1,16.6,17.1,19.1]}, enhanced:[14,14.7,15.4,18.2,18.9,19.6,22.4,23.1,23.8,26.6], sub:[15.9,16.7,17.5,20.7,21.5,22.3,25.5,26.3,27,30.2] }
     } }
   }
 };
+
+
+
+Draggable item chatgpt:conversation:6b2646ba-bf38-83ec-879d-6aadcc7bff8e was dropped.
