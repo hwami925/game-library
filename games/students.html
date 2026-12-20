@@ -520,7 +520,12 @@
     const params = new URLSearchParams(location.search);
     const requestedSchool = (params.get("school") || "abydos").toLowerCase();
     const schoolKey = requestedSchool === "gehenna" ? "gehenna" : "abydos";
-    const roster = rosters[schoolKey];
+    const hotSpring = schoolKey === "gehenna" && params.get("club") === "hot-spring";
+    const roster = hotSpring ? {
+      school: "GEHENNA", schoolKo: "게헨나 학원", club: "온천개발부",
+      image: "../images/bluearchive/schools/gehenna-hot-spring.png",
+      students: [{name:"카스미", english:"KASUMI", slug:"kasumi"}]
+    } : rosters[schoolKey];
     const students = roster.students;
     document.getElementById("fileLabel").textContent = `STUDENT FILE / ${roster.school}`;
     document.getElementById("schoolName").textContent = roster.school;
@@ -594,7 +599,7 @@
 
         
 card.addEventListener("click", () => {
-  if (student.slug === "hoshino" || student.slug === "makoto" || student.slug === "iroha" || student.slug === "ibuki" || student.slug === "satsuki" || student.slug === "chiaki") {
+  if (student.slug === "hoshino" || student.slug === "makoto" || student.slug === "iroha" || student.slug === "ibuki" || student.slug === "satsuki" || student.slug === "chiaki" || student.slug === "kasumi") {
     window.location.href = `student-book.html?student=${student.slug}`;
   } else {
     alert(`${student.name}의 학생기록부는 준비 중이야!`);
