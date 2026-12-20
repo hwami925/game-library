@@ -296,4 +296,200 @@ window.STUDENT_DATABASE = {
       skills: { ex: {damage:[354,407,513,566,619], attack:[16.7,16.7,16.7,16.7,19.2], cost:[5,5,5,5,5]}, basic:[17.9,18.8,19.7,23.3,24.2,25.1,28.7,29.6,30.5,34.1], enhanced:[11.2,11.4,11.7,12.8,13.1,13.4,14.5,14.8,15.1,16.2], sub:[30,31.5,33,39,40.5,42,48,49.5,51,57] }
     } }
   }
+,
+  moe: {
+  "id": "moe",
+  "name": "카제쿠라 모에",
+  "shortName": "모에",
+  "school": "SRT 특수학원",
+  "club": "RABBIT 소대",
+  "grade": "1학년",
+  "age": "15살",
+  "height": "163cm",
+  "birthday": "9월 13일",
+  "hobby": "불꽃놀이",
+  "introduction": [
+    "SRT 특수학원 RABBIT 소대의 오퍼레이터. 콜사인은 래빗 3.",
+    "SRT 특수학원의 무기를 동경해 입학했으나 학원이 폐쇄되면서 공원에서 소대원들과 노숙하고 있다. 폭파를 좋아하지만 오퍼레이터로서의 능력은 확실하며 막대사탕을 즐긴다."
+  ],
+  "sdImage": "../images/bluearchive/profiles/moe.png",
+  "variants": {
+    "default": {
+      "name": "모에",
+      "label": "DEFAULT",
+      "image": "../images/bluearchive/variants/moe/default.png",
+      "memorialImage": "../images/bluearchive/memorial/moe/default.png",
+      "memorialVideo": "GF4nXd0bpsM",
+      "weaponImage": "../images/bluearchive/weapons/moe/default.png",
+      "weaponName": "RABBIT-224식 권총 + RABBIT 소대 건쉽",
+      "weaponType": "HG",
+      "role": "딜러 · SPECIAL",
+      "attackType": "관통",
+      "defenseType": "경장갑",
+      "equipment": [
+        "../images/bluearchive/equipment/hat.png",
+        "../images/bluearchive/equipment/bag.png",
+        "../images/bluearchive/equipment/watch.png",
+        "../images/bluearchive/equipment/favorite/moe.png"
+      ],
+      "exVideo": "../images/bluearchive/skills/moe/default-ex.mp4",
+      "skills": {
+        "ex": {
+          "damage": [
+            306,
+            352,
+            398,
+            443,
+            489
+          ],
+          "burn": [
+            50.9,
+            50.9,
+            58.5,
+            58.5,
+            66.2
+          ],
+          "cost": [
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "basic": {
+          "damage": [
+            100,
+            105,
+            110,
+            120,
+            125,
+            130,
+            140,
+            145,
+            150,
+            160
+          ],
+          "stun": [
+            1.2,
+            1.2,
+            1.2,
+            1.4,
+            1.4,
+            1.4,
+            1.5,
+            1.5,
+            1.5,
+            1.6
+          ]
+        },
+        "enhanced": [
+          14,
+          14.7,
+          15.4,
+          18.2,
+          18.9,
+          19.6,
+          22.4,
+          23.1,
+          23.8,
+          26.6
+        ],
+        "sub": [
+          9.1,
+          9.5,
+          10,
+          11.8,
+          12.3,
+          12.7,
+          14.5,
+          15,
+          15.5,
+          17.3
+        ]
+      },
+      "favoriteName": "클레이모어 악력기"
+    },
+    "swimsuit": {
+      "name": "모에(수영복)",
+      "label": "SWIMSUIT",
+      "image": "../images/bluearchive/variants/moe/swimsuit.png",
+      "memorialImage": "../images/bluearchive/memorial/moe/swimsuit.png",
+      "memorialVideo": "0ad6zRZjAh4",
+      "weaponImage": "../images/bluearchive/weapons/moe/default.png",
+      "weaponName": "RABBIT-224식 권총 + RABBIT 소대 건쉽",
+      "weaponType": "HG",
+      "role": "딜러 · STRIKER",
+      "attackType": "진동",
+      "defenseType": "특수장갑",
+      "equipment": [
+        "../images/bluearchive/equipment/shoes.png",
+        "../images/bluearchive/equipment/hairpin.png",
+        "../images/bluearchive/equipment/watch.png"
+      ],
+      "exVideo": "../images/bluearchive/skills/moe/swimsuit-ex.mp4",
+      "skills": {
+        "ex": {
+          "single": [
+            995,
+            1145,
+            1443,
+            1593,
+            1892
+          ],
+          "area": [
+            199,
+            229,
+            288,
+            318,
+            378
+          ],
+          "cost": [
+            6,
+            6,
+            6,
+            6,
+            6
+          ]
+        },
+        "basic": [
+          312,
+          327,
+          343,
+          405,
+          421,
+          437,
+          499,
+          515,
+          530,
+          593
+        ],
+        "enhanced": [
+          14,
+          14.7,
+          15.4,
+          18.2,
+          18.9,
+          19.6,
+          22.4,
+          23.1,
+          23.8,
+          26.6
+        ],
+        "sub": [
+          9.3,
+          9.8,
+          10.3,
+          12.1,
+          12.6,
+          13.1,
+          14.9,
+          15.4,
+          15.9,
+          17.7
+        ]
+      }
+    }
+  }
+}
 };
