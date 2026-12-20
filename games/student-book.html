@@ -1187,7 +1187,7 @@
   </div>
 
   <script src="cons.js"></script>
-  <script src="student-data.js?v=33moe1"></script>
+  <script src="student-data.js?v=34fubuki1"></script>
   <script>
     // STEP 22: URL의 ?student=아이디 로 학생 선택. 기본값은 호시노.
     const studentId = new URLSearchParams(location.search).get("student") || "hoshino";
@@ -1609,7 +1609,21 @@ function updateSkillLevel() {
        sub.textContent = `아군의 공격력 ${skills.sub[skillLevel-1]}% 증가`;
      }
      if (costLabel) costLabel.textContent = `COST ${e.cost[exLevel-1]}` + (v.exVideo ? " · 클릭하면 영상 재생" : " · EX 영상 준비 중");
- } else if (studentId === "moe") {
+ } else if (studentId === "fubuki") {
+      const e = skills.ex;
+      if (currentVariantKey === "swimsuit") {
+        ex.textContent = `3개의 원형 범위 내 적에게 공격력 작은 원 ${e.small[exLevel-1]}%, 중간 원 ${e.middle[exLevel-1]}%, 큰 원 ${e.large[exLevel-1]}% 대미지 (적의 보호막 관통)`;
+        basic.textContent = `45초마다 적 1인에게 공격력 ${skills.basic.damage[skillLevel-1]}% 대미지 / 원형 범위 내 적에게 공격력 ${skills.basic.area[skillLevel-1]}% 대미지`;
+        enhanced.textContent = `공격력 ${skills.enhanced[skillLevel-1]}% 증가`;
+        sub.textContent = `아군의 폭발 특효 ${skills.sub[skillLevel-1]}% 가산`;
+      } else {
+        ex.textContent = `공격력 ${e.attack[exLevel-1]}% 증가 (46초간)`;
+        basic.textContent = `현재 탄약이 3 이하로 남을 때마다 적 1인에게 공격력 ${skills.basic.damage[skillLevel-1]}% 대미지 / 기절 (${skills.basic.stun[skillLevel-1]}초간) / 탄약 수 3 감소`;
+        enhanced.textContent = `군중 제어 강화력 ${skills.enhanced[skillLevel-1]}% 증가`;
+        sub.textContent = `자신을 제외한 아군이 EX 스킬 사용 시작 시 자신 공격력 ${skills.sub[skillLevel-1]}% 증가 (10초간)`;
+      }
+      if (costLabel) costLabel.textContent = `COST ${e.cost[exLevel-1]}` + (v.exVideo ? " · 클릭하면 영상 재생" : " · EX 영상 준비 중");
+} else if (studentId === "moe") {
       const e = skills.ex;
       if (currentVariantKey === "swimsuit") {
         ex.textContent = `원형 범위 내 지정한 적에게 공격력 ${e.single[exLevel-1]}% 대미지 / 그 외 적에게 공격력 ${e.area[exLevel-1]}% 대미지`;
@@ -1806,7 +1820,7 @@ document.getElementById("record-close")
 // 학생 명부로 돌아가기
 document.getElementById("back-to-list").addEventListener("click", (event) => {
   event.preventDefault();
-  window.location.href = studentId === "moe" ? "students.html?school=srt&club=rabbit" : ["kasumi", "megu"].includes(studentId) ? "students.html?school=gehenna&club=hot-spring" : ["makoto", "iroha", "ibuki", "satsuki", "chiaki"].includes(studentId) ? "students.html?school=gehenna&club=pandemonium" : "students.html?school=abydos";
+  window.location.href = studentId === "fubuki" ? "students.html?school=valkyrie&club=public-safety" : studentId === "moe" ? "students.html?school=srt&club=rabbit" : ["kasumi", "megu"].includes(studentId) ? "students.html?school=gehenna&club=hot-spring" : ["makoto", "iroha", "ibuki", "satsuki", "chiaki"].includes(studentId) ? "students.html?school=gehenna&club=pandemonium" : "students.html?school=abydos";
 });
 
 
