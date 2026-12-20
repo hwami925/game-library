@@ -1187,7 +1187,7 @@
   </div>
 
   <script src="cons.js"></script>
-  <script src="student-data.js?v=32megu1"></script>
+  <script src="student-data.js?v=33moe1"></script>
   <script>
     // STEP 22: URL의 ?student=아이디 로 학생 선택. 기본값은 호시노.
     const studentId = new URLSearchParams(location.search).get("student") || "hoshino";
@@ -1327,7 +1327,7 @@
       [v.role,v.attackType,v.defenseType].forEach((value,i)=>{if(stats[i])stats[i].textContent=value||"준비 중";});
       // 공격/방어 타입에 따라 카드 색상 자동 변경
       const typeColors = {
-        "폭발":"type-red", "일반장갑":"type-red",
+        "폭발":"type-red", "일반장갑":"type-red", "경장갑":"type-red",
         "관통":"type-yellow", "중장갑":"type-yellow",
         "신비":"type-blue", "특수장갑":"type-blue",
         "진동":"type-purple", "탄력장갑":"type-purple"
@@ -1344,7 +1344,7 @@
       for (const [i,src] of (v.equipment || []).entries()) {
         const card = document.createElement("div");
         card.className = "equipment-item" + (i===3 ? " favorite-item" : "");
-        const img = document.createElement("img"); img.src = src; img.alt = "장비 " + (i+1);
+        const img = document.createElement("img"); img.src = src; img.alt = i === 3 && v.favoriteName ? v.favoriteName : "장비 " + (i+1); if (i === 3 && v.favoriteName) card.title = v.favoriteName;
         img.onerror = () => { img.remove(); const note = document.createElement("span"); note.textContent = src.includes("gloves") ? "장갑" : src.includes("hairpin") ? "헤어핀" : "장비 준비 중"; note.style.fontSize = "12px"; card.append(note); };
         card.append(img); eq.append(card);
       }
@@ -1609,7 +1609,20 @@ function updateSkillLevel() {
        sub.textContent = `아군의 공격력 ${skills.sub[skillLevel-1]}% 증가`;
      }
      if (costLabel) costLabel.textContent = `COST ${e.cost[exLevel-1]}` + (v.exVideo ? " · 클릭하면 영상 재생" : " · EX 영상 준비 중");
- } else if (studentId === "megu") {
+ } else if (studentId === "moe") {
+      const e = skills.ex;
+      if (currentVariantKey === "swimsuit") {
+        ex.textContent = `원형 범위 내 지정한 적에게 공격력 ${e.single[exLevel-1]}% 대미지 / 그 외 적에게 공격력 ${e.area[exLevel-1]}% 대미지`;
+        basic.textContent = `35초마다 적 1인에게 공격력 ${skills.basic[skillLevel-1]}% 대미지`;
+        sub.textContent = `공격 시 대형과 초대형 대상에게 공격력 ${skills.sub[skillLevel-1]}% 추가 대미지`;
+      } else {
+        ex.textContent = `직선 범위 내 적에게 공격력 ${e.damage[exLevel-1]}% 대미지 / 공격력 ${e.burn[exLevel-1]}% 화상 지속 대미지 (20초간)`;
+        basic.textContent = `40초마다 적 5인에게 공격력 ${skills.basic.damage[skillLevel-1]}% 대미지 / 기절 (${skills.basic.stun[skillLevel-1]}초간)`;
+        sub.textContent = `아군의 공격력 ${skills.sub[skillLevel-1]}% 증가`;
+      }
+      enhanced.textContent = `공격력 ${skills.enhanced[skillLevel-1]}% 증가`;
+      if (costLabel) costLabel.textContent = `COST ${e.cost[exLevel-1]}` + (v.exVideo ? " · 클릭하면 영상 재생" : " · EX 영상 준비 중");
+} else if (studentId === "megu") {
       const e = skills.ex;
       ex.textContent = `부채꼴 범위 내 적에게 공격력 ${e.damage[exLevel-1]}% 대미지 / 자신에게 공격력 ${e.attack[exLevel-1]}% 증가, 일반 공격 딜레이 무시 (30초간)`;
       basic.textContent = `40초마다 원형 범위 내 적에게 공격력 ${skills.basic[skillLevel-1]}% 지속 대미지 (10초간)`;
@@ -1793,7 +1806,7 @@ document.getElementById("record-close")
 // 학생 명부로 돌아가기
 document.getElementById("back-to-list").addEventListener("click", (event) => {
   event.preventDefault();
-  window.location.href = ["kasumi", "megu"].includes(studentId) ? "students.html?school=gehenna&club=hot-spring" : ["makoto", "iroha", "ibuki", "satsuki", "chiaki"].includes(studentId) ? "students.html?school=gehenna&club=pandemonium" : "students.html?school=abydos";
+  window.location.href = studentId === "moe" ? "students.html?school=srt&club=rabbit" : ["kasumi", "megu"].includes(studentId) ? "students.html?school=gehenna&club=hot-spring" : ["makoto", "iroha", "ibuki", "satsuki", "chiaki"].includes(studentId) ? "students.html?school=gehenna&club=pandemonium" : "students.html?school=abydos";
 });
 
 
