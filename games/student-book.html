@@ -1187,7 +1187,7 @@
   </div>
 
   <script src="cons.js"></script>
-  <script src="student-data.js"></script>
+  <script src="student-data.js?v=31fix1"></script>
   <script>
     // STEP 22: URL의 ?student=아이디 로 학생 선택. 기본값은 호시노.
     const studentId = new URLSearchParams(location.search).get("student") || "hoshino";
@@ -1690,8 +1690,9 @@ const exVideoPopup = document.getElementById("ex-video-popup");
 const exSkillVideo = document.getElementById("ex-skill-video");
 const exVideoClose = document.getElementById("ex-video-close");
 
-function openExVideo() {
-  if (!displayedVariant().exVideo) { alert("EX 스킬 영상 준비 중이야!"); return; }
+function openExVideo(second = false) {
+  const path = currentExVideo(second === true);
+  if (!path) { alert("EX 스킬 영상 준비 중이야!"); return; }
   exVideoPopup.classList.add("open");
 
   // EX 스킬 카드 위치 확인
@@ -1730,7 +1731,10 @@ function openExVideo() {
   exVideoPopup.style.left = `${left}px`;
   exVideoPopup.style.top = `${top}px`;
 
-  // 영상 재생
+  // 영상 재생: 현재 의상에 맞는 주소를 클릭 시 다시 로드
+  exSkillVideo.pause();
+  exSkillVideo.querySelector("source").src = path;
+  exSkillVideo.load();
   exSkillVideo.currentTime = 0;
   exSkillVideo.play().catch(() => {
     // 자동 재생이 차단되면 재생 버튼 사용
@@ -1748,10 +1752,7 @@ const secondExSkillCard = document.getElementById("ex-skill-card-2");
 function openSecondExVideo() {
   if (secondExSkillCard.hidden) return;
   if (!currentExVideo(true)) { alert("두 번째 EX 스킬 영상 준비 중이야!"); return; }
-  openExVideo();
-  syncIbukiExVideo(true);
-  exSkillVideo.currentTime = 0;
-  exSkillVideo.play().catch(() => {});
+  openExVideo(true);
 }
 secondExSkillCard.addEventListener("click", openSecondExVideo);
 secondExSkillCard.addEventListener("keydown", event => {
@@ -1958,7 +1959,3 @@ document.getElementById("back-to-list").addEventListener("click", (event) => {
 
 </body>
 </html>
-
-
-
-Draggable item chatgpt:conversation:6b2646ba-bf38-83ec-879d-6aadcc7bff8e was dropped.
