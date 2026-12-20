@@ -521,7 +521,7 @@
     const requestedSchool = (params.get("school") || "abydos").toLowerCase();
     const schoolKey = ["gehenna", "srt", "valkyrie"].includes(requestedSchool) ? requestedSchool : "abydos";
     const hotSpring = schoolKey === "gehenna" && params.get("club") === "hot-spring";
-    const roster = schoolKey === "valkyrie" ? {school:"VALKYRIE", schoolKo:"발키리 경찰학교", club:"생활안전국", image:"../images/bluearchive/schools/valkyrie.png", students:[{name:"후부키",english:"FUBUKI",slug:"fubuki"}]} : schoolKey === "srt" ? { school: "SRT", schoolKo: "SRT 특수학원", club: "RABBIT 소대", image: "../images/bluearchive/schools/srt-rabbit.png", students: [{name:"모에", english:"MOE", slug:"moe"}] } : hotSpring ? {
+    const roster = schoolKey === "valkyrie" ? {school:"VALKYRIE", schoolKo:"발키리 경찰학교", club:"생활안전국", image:"../images/bluearchive/schools/valkyrie-public-safety.png", students:[{name:"후부키",english:"FUBUKI",slug:"fubuki"}]} : schoolKey === "srt" ? { school: "SRT", schoolKo: "SRT 특수학원", club: "RABBIT 소대", image: "../images/bluearchive/schools/srt-rabbit.png", students: [{name:"모에", english:"MOE", slug:"moe"}] } : hotSpring ? {
       school: "GEHENNA", schoolKo: "게헨나 학원", club: "온천개발부",
       image: "../images/bluearchive/schools/gehenna-hot-spring.png",
       students: [{name:"카스미", english:"KASUMI", slug:"kasumi"}, {name:"메구", english:"MEGU", slug:"megu"}]
