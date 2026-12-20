@@ -491,5 +491,212 @@ window.STUDENT_DATABASE = {
       }
     }
   }
+},
+  fubuki: {
+  "id": "fubuki",
+  "name": "네무가키 후부키",
+  "shortName": "후부키",
+  "school": "발키리 경찰학교",
+  "club": "생활안전국",
+  "grade": "1학년",
+  "age": "15살",
+  "height": "148cm",
+  "birthday": "10월 21일",
+  "hobby": "십자말풀이, 라디오 듣기",
+  "introduction": [
+    "발키리 경찰학교, 생활안전국의 느긋한 행정지도원.",
+    "느긋하고 여유로운 공무원의 삶을 동경하여 발키리 경찰학교에 입학하였다. 어쩌다 생활안전국에 사건이 들어와도 무성의한 태도로만 일관하며, 돈이나 명예에 휩쓸리지 않는 안빈낙도의 삶을 즐기고 있다. 가장 좋아하는 일은 도넛을 먹으며 라디오를 듣는 것."
+  ],
+  "sdImage": "../images/bluearchive/profiles/fubuki.png",
+  "variants": {
+    "default": {
+      "name": "후부키",
+      "label": "DEFAULT",
+      "image": "../images/bluearchive/variants/fubuki/default.png",
+      "memorialImage": "../images/bluearchive/memorial/fubuki/default.png",
+      "memorialVideo": "7gIZqCUsbWs",
+      "weaponImage": "../images/bluearchive/weapons/fubuki/default.png",
+      "weaponName": "발키리 제식 소총 14호",
+      "weaponType": "SR",
+      "role": "딜러 · STRIKER",
+      "attackType": "관통",
+      "defenseType": "중장갑",
+      "equipment": [
+        "../images/bluearchive/equipment/hat.png",
+        "../images/bluearchive/equipment/hairpin.png",
+        "../images/bluearchive/equipment/watch.png"
+      ],
+      "exVideo": "../images/bluearchive/skills/fubuki/default-ex.mp4",
+      "skills": {
+        "ex": {
+          "cost": [
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "attack": [
+            36.5,
+            42,
+            53,
+            58.5,
+            69.4
+          ]
+        },
+        "basic": {
+          "damage": [
+            225,
+            237,
+            248,
+            271,
+            282,
+            293,
+            316,
+            327,
+            338,
+            361
+          ],
+          "stun": [
+            1.9,
+            1.9,
+            1.9,
+            2.1,
+            2.1,
+            2.1,
+            2.3,
+            2.3,
+            2.3,
+            2.5
+          ]
+        },
+        "enhanced": [
+          14,
+          14.7,
+          15.4,
+          18.2,
+          18.9,
+          19.6,
+          22.4,
+          23.1,
+          23.8,
+          26.6
+        ],
+        "sub": [
+          17.6,
+          18.5,
+          19.4,
+          22.9,
+          23.8,
+          24.7,
+          28.2,
+          29.1,
+          29.9,
+          33.5
+        ]
+      }
+    },
+    "swimsuit": {
+      "name": "후부키(수영복)",
+      "label": "SWIMSUIT",
+      "image": "../images/bluearchive/variants/fubuki/swimsuit.png",
+      "memorialImage": "../images/bluearchive/memorial/fubuki/swimsuit.png",
+      "memorialVideo": "C2euWHcwLk8",
+      "weaponImage": "../images/bluearchive/weapons/fubuki/default.png",
+      "weaponName": "발키리 제식 소총 14호",
+      "weaponType": "SR",
+      "role": "딜러 · SPECIAL",
+      "attackType": "폭발",
+      "defenseType": "중장갑",
+      "equipment": [
+        "../images/bluearchive/equipment/hat.png",
+        "../images/bluearchive/equipment/bag.png",
+        "../images/bluearchive/equipment/watch.png"
+      ],
+      "exVideo": "../images/bluearchive/skills/fubuki/swimsuit-ex.mp4",
+      "skills": {
+        "ex": {
+          "cost": [
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "small": [
+            580,
+            667,
+            841,
+            928,
+            1102
+          ],
+          "middle": [
+            122,
+            140,
+            176,
+            195,
+            231
+          ],
+          "large": [
+            99.7,
+            114,
+            144,
+            159,
+            189
+          ]
+        },
+        "basic": {
+          "damage": [
+            476,
+            500,
+            524,
+            619,
+            643,
+            667,
+            763,
+            786,
+            810,
+            906
+          ],
+          "area": [
+            48.6,
+            51.1,
+            53.4,
+            63.2,
+            65.6,
+            68.1,
+            77.8,
+            80.2,
+            82.6,
+            92.4
+          ]
+        },
+        "enhanced": [
+          14,
+          14.7,
+          15.4,
+          18.2,
+          18.9,
+          19.6,
+          22.4,
+          23.1,
+          23.8,
+          26.6
+        ],
+        "sub": [
+          15.9,
+          16.7,
+          17.5,
+          20.7,
+          21.5,
+          22.3,
+          25.5,
+          26.3,
+          27,
+          30.2
+        ]
+      }
+    }
+  }
 }
 };
