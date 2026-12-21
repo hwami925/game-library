@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -10,7 +11,7 @@
       display:inline-flex; align-items:center; justify-content:center; gap:6px;
       padding:8px 14px; border:1px solid rgba(255,255,255,.45);
       border-radius:999px; color:#fff; background:rgba(0,0,0,.35);
-      font:700 14px/1.3 inherit; font-family:inherit; font-size:14px; font-weight:700;
+      font-family:inherit; font-size:14px; font-weight:700;
       text-decoration:none; white-space:nowrap; cursor:pointer;
       transition:background .2s,transform .2s;
     }
@@ -21,6 +22,37 @@
     header .con-gacha-link:focus-visible, header .account-button:focus-visible {
       outline:2px solid #fff; outline-offset:3px;
     }
+
+    /* WEEKLY MAGAZINE */
+    header .magazine-link {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:8px 16px;
+      border:1px solid #e5bd78;
+      border-radius:999px;
+      background:rgba(0,0,0,.35);
+      color:#e5bd78;
+      font-family:inherit;
+      font-size:14px;
+      font-weight:800;
+      letter-spacing:.5px;
+      text-decoration:none;
+      white-space:nowrap;
+      transition:background .2s,color .2s,transform .2s;
+    }
+    header .magazine-link:hover,
+    header .magazine-link:focus-visible {
+      background:#e5bd78;
+      color:#171b24;
+      transform:translateY(-2px);
+    }
+    header .magazine-link:focus-visible {
+      outline:2px solid #fff;
+      outline-offset:3px;
+    }
+
     header nav { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
     header .account-button:disabled { opacity:.55; cursor:wait; }
     #account-status { color:#fff; font-size:13px; font-weight:700; text-shadow:0 1px 3px #000; }
@@ -31,17 +63,24 @@
     .account-dialog p { margin:0; line-height:1.6; color:#555; }
     .account-dialog label { font-weight:700; }
     .account-dialog input { width:100%; box-sizing:border-box; padding:12px; border:1px solid #aaa; border-radius:9px; font:inherit; }
-    .account-dialog button { border:0; border-radius:9px; padding:12px; background:#e878a4; color:#fff; font:700 15px inherit; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; }
+    .account-dialog button { border:0; border-radius:9px; padding:12px; background:#e878a4; color:#fff; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; }
     .account-dialog button:disabled { opacity:.55; cursor:wait; }
     .account-dialog .secondary-button { background:#777; }
     #account-error { color:#ba1945; font-size:13px; min-height:1em; }
+
     @media(max-width:480px) {
-      header .con-gacha-link,header .account-button { padding:7px 10px; font-size:12px; }
+      header .con-gacha-link,
+      header .account-button,
+      header .magazine-link {
+        padding:7px 10px;
+        font-size:12px;
+      }
       #account-status { font-size:12px; }
     }
+
     [hidden] {
-  display: none !important;
-}
+      display:none !important;
+    }
   </style>
 </head>
 <body>
@@ -50,6 +89,7 @@
     <header>
       <h1>게임창고</h1>
       <nav aria-label="상단 메뉴">
+        <a class="magazine-link" href="magazine/">WEEKLY MAGAZINE</a>
         <a class="con-gacha-link" href="games/con-gacha.html">🎰 콘 뽑기</a>
         <span id="account-status" aria-live="polite"></span>
         <button id="account-login" class="account-button" type="button" disabled>로그인 준비 중…</button>
@@ -66,7 +106,10 @@
       </section>
     </main>
     <section id="game-selector">
-      <div class="selector-header"><span>GAME SELECT</span><span id="selector-count">12 GAMES</span></div>
+      <div class="selector-header">
+        <span>GAME SELECT</span>
+        <span id="selector-count">12 GAMES</span>
+      </div>
       <div class="selector-controls">
         <button id="prev-button" type="button" aria-label="이전 게임">‹</button>
         <div id="game-list"></div>
@@ -103,10 +146,12 @@
       appId: '1:780822464752:web:6c1306decb5db7e9669a35',
       measurementId: 'G-7E9DK299B9'
     };
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
+
     const loginBtn = document.getElementById('account-login');
     const logoutBtn = document.getElementById('account-logout');
     const nicknameBtn = document.getElementById('account-nickname');
@@ -117,6 +162,7 @@
     const error = document.getElementById('account-error');
     const cancelBtn = document.getElementById('nickname-cancel');
     const saveBtn = document.getElementById('nickname-save');
+
     let currentNickname = '';
     let pendingProfile = false;
 
@@ -128,22 +174,23 @@
       if (!dialog.open) dialog.showModal();
       input.focus();
     }
+
     function friendlyError(err) {
       if (err?.code === 'auth/popup-closed-by-user' || err?.code === 'auth/cancelled-popup-request') return '로그인 창이 닫혔어. 다시 시도해 줘.';
       if (err?.code === 'auth/popup-blocked') return '팝업이 차단됐어. 이 사이트의 팝업을 허용해 줘.';
       if (err?.code === 'permission-denied') return 'Firestore 권한이 없어. 회원 프로필 보안 규칙을 확인해 줘.';
       return `오류가 발생했어: ${err?.code || err?.message || '알 수 없는 오류'}`;
     }
+
     loginBtn.addEventListener('click', async () => {
       loginBtn.disabled = true;
       try {
         const user = auth.currentUser;
         if (user?.isAnonymous) {
           try {
-            await linkWithPopup(user, provider); // 익명 모모톡 작성자 UID 유지
+            await linkWithPopup(user, provider);
           } catch (err) {
             if (err.code === 'auth/credential-already-in-use' || err.code === 'auth/email-already-in-use' || err.code === 'auth/provider-already-linked') {
-              // 기존 구글 계정은 로그인 가능. 익명 UID의 메시지는 자동으로 이전되지 않음.
               await signInWithPopup(auth, provider);
             } else throw err;
           }
@@ -156,53 +203,90 @@
         loginBtn.disabled = false;
       }
     });
+
     logoutBtn.addEventListener('click', async () => {
-      try { await signOut(auth); } catch (err) { alert(friendlyError(err)); }
+      try {
+        await signOut(auth);
+      } catch (err) {
+        alert(friendlyError(err));
+      }
     });
+
     nicknameBtn.addEventListener('click', () => showNickname(false));
+
     cancelBtn.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('cancel', event => { if (pendingProfile) event.preventDefault(); });
+
+    dialog.addEventListener('cancel', event => {
+      if (pendingProfile) event.preventDefault();
+    });
+
     form.addEventListener('submit', async event => {
       event.preventDefault();
+
       const user = auth.currentUser;
       if (!user || user.isAnonymous) return;
+
       const nickname = input.value.trim();
+
       if (!/^[가-힣a-zA-Z0-9]{2,12}$/.test(nickname)) {
         error.textContent = '한글·영문·숫자 2~12자로 입력해 줘.';
         return;
       }
+
       saveBtn.disabled = true;
       error.textContent = '';
+
       try {
         await setDoc(doc(db, 'users', user.uid), {
-          nickname, updatedAt: serverTimestamp()
+          nickname,
+          updatedAt: serverTimestamp()
         }, { merge: true });
+
         currentNickname = nickname;
         pendingProfile = false;
         dialog.close();
         status.textContent = `${nickname} 님`;
+
       } catch (err) {
         error.textContent = friendlyError(err);
       } finally {
         saveBtn.disabled = false;
       }
     });
+
     onAuthStateChanged(auth, async user => {
       const isGoogle = Boolean(user && !user.isAnonymous);
+
       loginBtn.hidden = isGoogle;
       loginBtn.disabled = false;
       loginBtn.textContent = 'Google 로그인';
       logoutBtn.hidden = !isGoogle;
       nicknameBtn.hidden = !isGoogle;
+
       currentNickname = '';
       status.textContent = isGoogle ? '프로필 불러오는 중…' : '';
-      if (!isGoogle) { if (dialog.open) dialog.close(); return; }
+
+      if (!isGoogle) {
+        if (dialog.open) dialog.close();
+        return;
+      }
+
       try {
         const snapshot = await getDoc(doc(db, 'users', user.uid));
+
         if (auth.currentUser?.uid !== user.uid) return;
-        currentNickname = snapshot.exists() ? (snapshot.data().nickname || '') : '';
-        if (currentNickname) status.textContent = `${currentNickname} 님`;
-        else { status.textContent = '닉네임 설정 필요'; showNickname(true); }
+
+        currentNickname = snapshot.exists()
+          ? (snapshot.data().nickname || '')
+          : '';
+
+        if (currentNickname) {
+          status.textContent = `${currentNickname} 님`;
+        } else {
+          status.textContent = '닉네임 설정 필요';
+          showNickname(true);
+        }
+
       } catch (err) {
         status.textContent = '프로필 로딩 실패';
         alert(friendlyError(err));
