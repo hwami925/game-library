@@ -522,6 +522,7 @@ additionalSchools.forEach(([slug, name, english]) => {
   };
 });
 
+schools.trinity.clubs = [{name:"티파티", english:"TEA PARTY", icon:"../images/bluearchive/clubs/teaparty.png"}];
     // URL에서 학교 이름 가져오기
     const params = new URLSearchParams(window.location.search);
     const schoolId = params.get("school") || "schale";
@@ -571,6 +572,8 @@ button.addEventListener("click", () => {
     window.location.href = "students.html?school=gehenna";
   } else if (schoolId === "gehenna" && club.name === "온천개발부") {
     window.location.href = "students.html?school=gehenna&club=hot-spring";
+  } else if (schoolId === "trinity" && club.name === "티파티") {
+    window.location.href = "students.html?school=trinity&club=teaparty";
   } else if (schoolId === "valkyrie" && club.name === "생활안전국") {
     window.location.href = "students.html?school=valkyrie&club=public-safety";
   } else if (schoolId === "srt" && club.name === "RABBIT 소대") {
