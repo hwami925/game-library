@@ -869,6 +869,10 @@
   .momo-message.mine { align-self:flex-end; align-items:flex-end; background:#ffe0ed; border-color:#f6b5d0; border-radius:15px 15px 4px 15px; }
   .momotalk-status { font-size:11px; color:#9c6d85; text-align:center; }
   #armed-mode-switch[hidden] { display:none !important; }
+
+    .outfit-grid.outfit-wide .outfit-character { flex: 0 1 48%; }
+    .outfit-grid.outfit-wide .outfit-character:only-child { flex-basis: 75%; }
+    .outfit-grid.outfit-wide .outfit-character img { max-height: 86%; }
 </style>
 </head>
 
@@ -1228,6 +1232,25 @@
       const strong=document.createElement("strong"); strong.textContent=variant.name;
       const label=document.createElement("span"); label.textContent=variant.label || key.toUpperCase();
       button.append(img,strong,label); outfitGrid.append(button);
+    }
+    // 의상 페이지: 넓은 일러스트는 2개씩, 일반 의상은 최대 3개씩.
+    const outfitCards = Array.from(outfitGrid.children);
+    const outfitPageSize = studentId === "hasumi" ? 2 : 3;
+    const outfitPageCount = Math.max(1, Math.ceil(outfitCards.length / outfitPageSize));
+    const firstOutfitSlide = document.getElementById("slide-outfits");
+    let lastOutfitSlide = firstOutfitSlide;
+    for (let page = 0; page < outfitPageCount; page++) {
+      const slide = page === 0 ? firstOutfitSlide : firstOutfitSlide.cloneNode(true);
+      if (page > 0) {
+        slide.id = `slide-outfits-${page + 1}`;
+        slide.classList.remove("active");
+        lastOutfitSlide.after(slide);
+        lastOutfitSlide = slide;
+      }
+      const grid = slide.querySelector(".outfit-grid");
+      grid.replaceChildren(...outfitCards.slice(page * outfitPageSize, (page + 1) * outfitPageSize));
+      grid.classList.toggle("outfit-wide", outfitPageSize === 2);
+      if (outfitPageCount > 1) slide.querySelector("h2").textContent = `${student.shortName} / 의상 기록 (${page + 1}/${outfitPageCount})`;
     }
     const baseVariant = student.variants.default || Object.values(student.variants)[0];
     const activeVariantData = key => student.variants[key];
@@ -2023,3 +2046,6 @@ document.getElementById("back-to-list").addEventListener("click", (event) => {
 
 </body>
 </html>
+
+
+
