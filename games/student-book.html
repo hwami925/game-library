@@ -1187,7 +1187,7 @@
   </div>
 
   <script src="cons.js"></script>
-  <script src="student-data.js?v=34fubuki1"></script>
+  <script src="student-data.js?v=35seia1"></script>
   <script>
     // STEP 22: URL의 ?student=아이디 로 학생 선택. 기본값은 호시노.
     const studentId = new URLSearchParams(location.search).get("student") || "hoshino";
@@ -1609,6 +1609,19 @@ function updateSkillLevel() {
        sub.textContent = `아군의 공격력 ${skills.sub[skillLevel-1]}% 증가`;
      }
      if (costLabel) costLabel.textContent = `COST ${e.cost[exLevel-1]}` + (v.exVideo ? " · 클릭하면 영상 재생" : " · EX 영상 준비 중");
+ } else if (studentId === "seia") {
+      const e = skills.ex;
+      if (currentVariantKey === "swimsuit") {
+        ex.textContent = `자신을 제외한 아군 1인에게 주는 EX 스킬 대미지량 ${e.damage[exLevel-1]}% 가산 (25초간)`;
+        basic.textContent = `일반 공격 12회마다 자신을 제외한 체력이 가장 낮은 아군 1인과 자신에게 각각 치유력 ${skills.basic[skillLevel-1]}% 회복`;
+        sub.textContent = `EX 스킬 발동과 동시에 공격속도 ${skills.sub[skillLevel-1]}% 증가 (26초간)`;
+      } else {
+        ex.textContent = `자신을 제외한 아군 1인의 EX 스킬 코스트 최대 50% 감소 (EX 스킬 사용 ${e.uses[exLevel-1]}회까지, 감소치는 소수점 이하 절삭) / 자신의 코스트 회복력 ${e.recovery[exLevel-1]} 증가 (15초간)`;
+        basic.textContent = `35초마다 자신을 제외한 아군 1인과 자신의 관통 특효 ${skills.basic[skillLevel-1]}% 가산 (25초간)`;
+        sub.textContent = `EX 스킬 3회 사용 시마다 자신과 EX 스킬 3회째 대상에게 치유력 ${skills.sub[skillLevel-1]}% 보호막 (25초간)`;
+      }
+      enhanced.textContent = `치유력 ${skills.enhanced[skillLevel-1]}% 증가`;
+      if (costLabel) costLabel.textContent = `COST ${e.cost[exLevel-1]}` + (v.exVideo ? " · 클릭하면 영상 재생" : " · EX 영상 준비 중");
  } else if (studentId === "fubuki") {
       const e = skills.ex;
       if (currentVariantKey === "swimsuit") {
@@ -1820,7 +1833,7 @@ document.getElementById("record-close")
 // 학생 명부로 돌아가기
 document.getElementById("back-to-list").addEventListener("click", (event) => {
   event.preventDefault();
-  window.location.href = studentId === "fubuki" ? "students.html?school=valkyrie&club=public-safety" : studentId === "moe" ? "students.html?school=srt&club=rabbit" : ["kasumi", "megu"].includes(studentId) ? "students.html?school=gehenna&club=hot-spring" : ["makoto", "iroha", "ibuki", "satsuki", "chiaki"].includes(studentId) ? "students.html?school=gehenna&club=pandemonium" : "students.html?school=abydos";
+  window.location.href = studentId === "seia" ? "students.html?school=trinity&club=teaparty" : studentId === "fubuki" ? "students.html?school=valkyrie&club=public-safety" : studentId === "moe" ? "students.html?school=srt&club=rabbit" : ["kasumi", "megu"].includes(studentId) ? "students.html?school=gehenna&club=hot-spring" : ["makoto", "iroha", "ibuki", "satsuki", "chiaki"].includes(studentId) ? "students.html?school=gehenna&club=pandemonium" : "students.html?school=abydos";
 });
 
 
