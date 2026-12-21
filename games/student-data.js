@@ -699,4 +699,177 @@ window.STUDENT_DATABASE = {
     }
   }
 }
+,
+ seia: {
+  "id": "seia",
+  "name": "유리조노 세이아",
+  "shortName": "세이아",
+  "school": "트리니티 종합학원",
+  "club": "티파티",
+  "grade": "3학년",
+  "age": "17살",
+  "height": "149cm",
+  "birthday": "9월 29일",
+  "hobby": "수수께끼 풀기, 독서",
+  "introduction": [
+    "트리니티 종합학원을 구성하고 있는 티파티의 일원이자 <상투스>의 수장.",
+    "주변에서는 현학적이고 종잡기 어려운 사람으로 여겨지고, 조금은 제멋대로인 귀족과 같은 면모가 있다. 건강이 돌아온 이후로는 전보다 조금 더 고집스럽고 장난기 있는 어린아이 같은 모습도 종종 보인다."
+  ],
+  "sdImage": "../images/bluearchive/profiles/seia.png",
+  "variants": {
+    "default": {
+      "name": "세이아",
+      "label": "DEFAULT",
+      "image": "../images/bluearchive/variants/seia/default.png",
+      "memorialImage": "../images/bluearchive/memorial/seia/default.png",
+      "memorialVideo": "_ZMUs8GSLco",
+      "weaponImage": "../images/bluearchive/weapons/seia/default.png",
+      "weaponName": "예리한 광채",
+      "weaponType": "HG",
+      "role": "서포터 · STRIKER",
+      "attackType": "관통",
+      "defenseType": "탄력장갑",
+      "equipment": [
+        "../images/bluearchive/equipment/shoes.png",
+        "../images/bluearchive/equipment/hairpin.png",
+        "../images/bluearchive/equipment/necklace.png"
+      ],
+      "exVideo": "../images/bluearchive/skills/seia/default-ex.mp4",
+      "skills": {
+        "ex": {
+          "cost": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "recovery": [
+            378,
+            435,
+            548,
+            604,
+            718
+          ],
+          "uses": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        "basic": [
+          26.2,
+          27.5,
+          28.8,
+          34.1,
+          35.4,
+          36.7,
+          41.9,
+          43.2,
+          44.5,
+          49.8
+        ],
+        "enhanced": [
+          14,
+          14.7,
+          15.4,
+          18.2,
+          18.9,
+          19.6,
+          22.4,
+          23.1,
+          23.8,
+          26.6
+        ],
+        "sub": [
+          102,
+          108,
+          113,
+          133,
+          139,
+          144,
+          164,
+          169,
+          175,
+          195
+        ]
+      }
+    },
+    "swimsuit": {
+      "name": "세이아(수영복)",
+      "label": "SWIMSUIT",
+      "image": "../images/bluearchive/variants/seia/swimsuit.png",
+      "memorialImage": "../images/bluearchive/memorial/seia/swimsuit.png",
+      "memorialVideo": "V5YhuyM6Zgo",
+      "weaponImage": "../images/bluearchive/weapons/seia/default.png",
+      "weaponName": "예리한 광채",
+      "weaponType": "HG",
+      "role": "서포터 · STRIKER",
+      "attackType": "관통",
+      "defenseType": "특수장갑",
+      "equipment": [
+        "../images/bluearchive/equipment/gloves.png",
+        "../images/bluearchive/equipment/hairpin.png",
+        "../images/bluearchive/equipment/necklace.png"
+      ],
+      "exVideo": "../images/bluearchive/skills/seia/swimsuit-ex.mp4",
+      "skills": {
+        "ex": {
+          "cost": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "damage": [
+            39,
+            44.8,
+            56.5,
+            62.4,
+            74.1
+          ]
+        },
+        "basic": [
+          64.9,
+          68.1,
+          71.4,
+          77.9,
+          81.1,
+          84.4,
+          90.9,
+          94.1,
+          97.4,
+          103
+        ],
+        "enhanced": [
+          14,
+          14.7,
+          15.4,
+          18.2,
+          18.9,
+          19.6,
+          22.4,
+          23.1,
+          23.8,
+          26.6
+        ],
+        "sub": [
+          16.3,
+          17.1,
+          17.9,
+          21.2,
+          22,
+          22.8,
+          26.1,
+          26.9,
+          27.7,
+          31
+        ]
+      }
+    }
+  }
+}
 };
