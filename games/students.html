@@ -521,7 +521,7 @@
     const requestedSchool = (params.get("school") || "abydos").toLowerCase();
     const schoolKey = ["gehenna", "srt", "valkyrie", "trinity"].includes(requestedSchool) ? requestedSchool : "abydos";
     const hotSpring = schoolKey === "gehenna" && params.get("club") === "hot-spring";
-    const roster = schoolKey === "trinity" ? {school:"TRINITY", schoolKo:"트리니티 종합학원", club:"티파티", image:"../images/bluearchive/schools/trinity-teaparty.png", students:[{name:"세이아",english:"SEIA",slug:"seia"}]} : schoolKey === "valkyrie" ? {school:"VALKYRIE", schoolKo:"발키리 경찰학교", club:"생활안전국", image:"../images/bluearchive/schools/valkyrie-public-safety.png", students:[{name:"후부키",english:"FUBUKI",slug:"fubuki"}]} : schoolKey === "srt" ? { school: "SRT", schoolKo: "SRT 특수학원", club: "RABBIT 소대", image: "../images/bluearchive/schools/srt-rabbit.png", students: [{name:"모에", english:"MOE", slug:"moe"}] } : hotSpring ? {
+    const roster = schoolKey === "trinity" && params.get("club") === "justice" ? {school:"TRINITY", schoolKo:"트리니티 종합학원", club:"정의실현부", image:"../images/bluearchive/schools/trinity-justice.png", students:[{name:"하스미",english:"HASUMI",slug:"hasumi"}]} : schoolKey === "trinity" ? {school:"TRINITY", schoolKo:"트리니티 종합학원", club:"티파티", image:"../images/bluearchive/schools/trinity-teaparty.png", students:[{name:"세이아",english:"SEIA",slug:"seia"}]} : schoolKey === "valkyrie" ? {school:"VALKYRIE", schoolKo:"발키리 경찰학교", club:"생활안전국", image:"../images/bluearchive/schools/valkyrie-public-safety.png", students:[{name:"후부키",english:"FUBUKI",slug:"fubuki"}]} : schoolKey === "srt" ? { school: "SRT", schoolKo: "SRT 특수학원", club: "RABBIT 소대", image: "../images/bluearchive/schools/srt-rabbit.png", students: [{name:"모에", english:"MOE", slug:"moe"}] } : hotSpring ? {
       school: "GEHENNA", schoolKo: "게헨나 학원", club: "온천개발부",
       image: "../images/bluearchive/schools/gehenna-hot-spring.png",
       students: [{name:"카스미", english:"KASUMI", slug:"kasumi"}, {name:"메구", english:"MEGU", slug:"megu"}]
@@ -599,7 +599,7 @@
 
         
 card.addEventListener("click", () => {
-  if (student.slug === "hoshino" || student.slug === "makoto" || student.slug === "iroha" || student.slug === "ibuki" || student.slug === "satsuki" || student.slug === "chiaki" || student.slug === "kasumi" || student.slug === "megu" || student.slug === "moe" || student.slug === "fubuki" || student.slug === "seia") {
+  if (student.slug === "hoshino" || student.slug === "makoto" || student.slug === "iroha" || student.slug === "ibuki" || student.slug === "satsuki" || student.slug === "chiaki" || student.slug === "kasumi" || student.slug === "megu" || student.slug === "moe" || student.slug === "fubuki" || student.slug === "seia" || student.slug === "hasumi") {
     window.location.href = `student-book.html?student=${student.slug}`;
   } else {
     alert(`${student.name}의 학생기록부는 준비 중이야!`);
@@ -626,3 +626,6 @@ card.addEventListener("click", () => {
 
 </body>
 </html>
+
+
+
