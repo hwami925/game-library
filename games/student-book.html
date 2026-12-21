@@ -1187,7 +1187,7 @@
   </div>
 
   <script src="cons.js"></script>
-  <script src="student-data.js?v=35seia1"></script>
+  <script src="student-data.js?v=36hasumi1"></script>
   <script>
     // STEP 22: URL의 ?student=아이디 로 학생 선택. 기본값은 호시노.
     const studentId = new URLSearchParams(location.search).get("student") || "hoshino";
@@ -1609,6 +1609,23 @@ function updateSkillLevel() {
        sub.textContent = `아군의 공격력 ${skills.sub[skillLevel-1]}% 증가`;
      }
      if (costLabel) costLabel.textContent = `COST ${e.cost[exLevel-1]}` + (v.exVideo ? " · 클릭하면 영상 재생" : " · EX 영상 준비 중");
+ } else if (studentId === "hasumi") {
+      const e = skills.ex, i = skillLevel-1;
+      if (currentVariantKey === "gym") {
+        ex.textContent = `적 1인에게 공격력 ${e.damage[exLevel-1]}% 대미지. 최대 2코스트 추가 소모 가능, 추가 1코스트당 대미지 30% 증가 (코스트 증감 효과는 기본 코스트 기준)`;
+        basic.textContent = `25초마다 적 1인에게 공격력 ${skills.basic[i]}% 대미지`;
+        sub.textContent = `공격 시 대형 대상에게 공격력 ${skills.sub[i]}% 추가 대미지`;
+      } else if (currentVariantKey === "swimsuit") {
+        ex.textContent = `부채꼴 범위 내 적에게 공격력 ${e.damage[exLevel-1]}% 대미지`;
+        basic.textContent = `35초마다 치명 대미지 ${skills.basic.critDamage[i]}% 증가, 수박 조각 1개당 치명 수치 ${skills.basic.crit[i]}% 증가 (30초간)`;
+        sub.textContent = `EX 스킬 공격 시 대상이 4회 피해를 입을 때마다 수박 조각 1개 획득 (43초간, 최대 4중첩), 조각당 치명 대미지 ${skills.sub[i]}% 증가`;
+      } else {
+        ex.textContent = `적 1인에게 공격력 ${e.damage[exLevel-1]}% 대미지`;
+        basic.textContent = `적 처치 시 즉시 재장전, 치명 대미지 ${skills.basic[i]}% 증가 (13초간)`;
+        sub.textContent = `재장전 시 치명 수치 ${skills.sub[i]}% 증가 (일반 공격 1회)`;
+      }
+      enhanced.textContent = `${currentVariantKey === "swimsuit" ? "공격력" : "치명 대미지"} ${skills.enhanced[i]}% 증가`;
+      if (costLabel) costLabel.textContent = `COST ${e.cost[exLevel-1]} · 클릭하면 영상 재생`;
  } else if (studentId === "seia") {
       const e = skills.ex;
       if (currentVariantKey === "swimsuit") {
@@ -1833,7 +1850,7 @@ document.getElementById("record-close")
 // 학생 명부로 돌아가기
 document.getElementById("back-to-list").addEventListener("click", (event) => {
   event.preventDefault();
-  window.location.href = studentId === "seia" ? "students.html?school=trinity&club=teaparty" : studentId === "fubuki" ? "students.html?school=valkyrie&club=public-safety" : studentId === "moe" ? "students.html?school=srt&club=rabbit" : ["kasumi", "megu"].includes(studentId) ? "students.html?school=gehenna&club=hot-spring" : ["makoto", "iroha", "ibuki", "satsuki", "chiaki"].includes(studentId) ? "students.html?school=gehenna&club=pandemonium" : "students.html?school=abydos";
+  window.location.href = studentId === "hasumi" ? "students.html?school=trinity&club=justice" : studentId === "seia" ? "students.html?school=trinity&club=teaparty" : studentId === "fubuki" ? "students.html?school=valkyrie&club=public-safety" : studentId === "moe" ? "students.html?school=srt&club=rabbit" : ["kasumi", "megu"].includes(studentId) ? "students.html?school=gehenna&club=hot-spring" : ["makoto", "iroha", "ibuki", "satsuki", "chiaki"].includes(studentId) ? "students.html?school=gehenna&club=pandemonium" : "students.html?school=abydos";
 });
 
 
