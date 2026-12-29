@@ -437,7 +437,16 @@ nav button{padding:0;width:36px}.paging button span{display:none}.zoom{gap:1px;p
 </style>
 <style>
 .zzz{background:#17121f;color:#fff}.zzz .inside{display:flex;flex-direction:column;gap:2.5cqw}.zzz .inside>.label{color:#d7fa58}.zzz h2{font:900 9cqw/1.1 var(--sans);margin:1cqw 0;letter-spacing:-.07em}.zzz .zzsub{color:#d7fa58;font-size:3.4cqw;font-weight:800}.zzz button img{width:100%;display:block;object-fit:contain}.zzz .zzposter{position:relative;border:1px solid #b995e9;background:#291a3d}.zzz .zzdate{background:#d7fa58;color:#17121f;padding:3cqw;font-size:5.5cqw;font-weight:900}.zzz .zzcopy{font-size:3.7cqw;line-height:1.6}.zzz.kafka{background:#28121e}.kafka .inside>.label,.kafka .zzsub{color:#ff9dcc}.kafka .zzmain{display:grid;grid-template-columns:46% 1fr;gap:3cqw;align-items:start}.kafka .zzmain img{height:65cqw;object-fit:contain}.kafka .zzstats{font-size:3.2cqw;line-height:1.55}.kafka .zzstats b{color:#ff9dcc}.kafka .zzstats p{font-size:2.9cqw;margin:1.5cqw 0}.kafka .zzinfo{border:1px solid #ff9dcc;padding:1.5cqw;width:100%;font-size:2.8cqw}.kafka .zzvideos{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}.kafka .zzvideos button{position:relative}.kafka .zzvideos img{aspect-ratio:16/9;object-fit:cover}.kafka .zzvideos span{display:block;font-size:2.6cqw;padding:.8cqw}.kafka .zzdate{font-size:3.5cqw;padding:1.8cqw;background:#f6a4cb}.zzz .folio{color:#eee}#chapters:has(button:nth-child(8)) img{height:8.5cqw}#chapters:has(button:nth-child(8)) strong{font-size:3.1cqw}#chapters:has(button:nth-child(8)) em{font-size:2.2cqw}.dates button{height:7.25cqw}.dates button>b{font-size:5cqw}.dates span{font-size:2.8cqw}.dates small{font-size:2cqw}
-</style></head>
+</style><style>
+/* Kafka page: keep video captions above the folio */
+#kafka .inside{gap:2cqw}
+#kafka .zzmain{grid-template-columns:40% 1fr;gap:3cqw}
+#kafka .zzmain img{height:51cqw}
+#kafka .zzstats p{margin:1.2cqw 0}
+#kafka .zzvideos{margin-top:auto;flex-shrink:0}
+#kafka .zzvideos img{aspect-ratio:16/9;object-fit:cover}
+</style>
+</head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="i-mark" viewBox="0 0 24 24"><path d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0" fill="currentColor" stroke="none"/></symbol>
